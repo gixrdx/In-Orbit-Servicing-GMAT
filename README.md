@@ -13,7 +13,6 @@ Mission analysis and **GMAT** simulation of a LEO-to-GEO orbital rendezvous for 
 ### Repository Contents
 * `script/` – GMAT mission script (`.script`) with Newton-Raphson differential correctors.
 * `docs/` – Full project report in Italian (`.pdf`).
-* `results/` – 3D orbit plots, velocity profiles, and fuel consumption graphs.
 
 **Authors:** Giordano Pastorello, Houda El Mahmoudi
 
@@ -33,7 +32,6 @@ Analisi di missione e simulazione su **GMAT** di un rendezvous orbitale da LEO a
 ### Contenuto della Repository
 * `script/` – Script della simulazione GMAT (`.script`) con solutori Newton-Raphson.
 * `docs/` – Tesina completa del progetto (`.pdf`).
-* `results/` – Grafici 3D delle traiettorie, profili di velocità e consumo di propellente.
 
 **Autori:** Giordano Pastorello, Houda El Mahmoudi
 ```[cite: 1, 4, 6, 7, 10, 11, 12, 13]
