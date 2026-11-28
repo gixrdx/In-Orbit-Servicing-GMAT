@@ -1,0 +1,423 @@
+%General Mission Analysis Tool(GMAT) Script
+%Created: 2026-05-13 11:20:18
+
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft RISE;
+RISE.DateFormat = TAIModJulian;
+RISE.Epoch = '21545';
+RISE.CoordinateSystem = EarthMJ2000Eq;
+RISE.DisplayStateType = Keplerian;
+RISE.SMA = 7177.999999999999;
+RISE.ECC = 2.559091875609976e-16;
+RISE.INC = 0;
+RISE.RAAN = 0;
+RISE.AOP = 0;
+RISE.TA = 0;
+RISE.DryMass = 1000;
+RISE.Cd = 2.2;
+RISE.Cr = 1.8;
+RISE.DragArea = 15;
+RISE.SRPArea = 1;
+RISE.SPADDragScaleFactor = 1;
+RISE.SPADSRPScaleFactor = 1;
+RISE.AtmosDensityScaleFactor = 1;
+RISE.ExtendedMassPropertiesModel = 'None';
+RISE.Tanks = {ChemicalTank1};
+RISE.NAIFId = -10000001;
+RISE.NAIFIdReferenceFrame = -9000001;
+RISE.OrbitColor = Red;
+RISE.TargetColor = Teal;
+RISE.OrbitErrorCovariance = [ 1e+70 0 0 0 0 0 ; 0 1e+70 0 0 0 0 ; 0 0 1e+70 0 0 0 ; 0 0 0 1e+70 0 0 ; 0 0 0 0 1e+70 0 ; 0 0 0 0 0 1e+70 ];
+RISE.CdSigma = 1e+70;
+RISE.CrSigma = 1e+70;
+RISE.Id = 'SatId';
+RISE.Attitude = CoordinateSystemFixed;
+RISE.SPADSRPInterpolationMethod = Bilinear;
+RISE.SPADSRPScaleFactorSigma = 1e+70;
+RISE.SPADDragInterpolationMethod = Bilinear;
+RISE.SPADDragScaleFactorSigma = 1e+70;
+RISE.AtmosDensityScaleFactorSigma = 1e+70;
+RISE.ModelFile = 'aura.3ds';
+RISE.ModelOffsetX = 0;
+RISE.ModelOffsetY = 0;
+RISE.ModelOffsetZ = 0;
+RISE.ModelRotationX = 0;
+RISE.ModelRotationY = 0;
+RISE.ModelRotationZ = 0;
+RISE.ModelScale = 1;
+RISE.AttitudeDisplayStateType = 'Quaternion';
+RISE.AttitudeRateDisplayStateType = 'AngularVelocity';
+RISE.AttitudeCoordinateSystem = EarthMJ2000Eq;
+RISE.EulerAngleSequence = '321';
+
+Create Spacecraft Spacecraft1;
+Spacecraft1.DateFormat = TAIModJulian;
+Spacecraft1.Epoch = '21545';
+Spacecraft1.CoordinateSystem = EarthMJ2000Eq;
+Spacecraft1.DisplayStateType = Keplerian;
+Spacecraft1.SMA = 42164.13999999995;
+Spacecraft1.ECC = 8.360088765156041e-16;
+Spacecraft1.INC = 0;
+Spacecraft1.RAAN = 0;
+Spacecraft1.AOP = 0;
+Spacecraft1.TA = 120;
+Spacecraft1.DryMass = 6000;
+Spacecraft1.Cd = 2.2;
+Spacecraft1.Cr = 1.8;
+Spacecraft1.DragArea = 15;
+Spacecraft1.SRPArea = 1;
+Spacecraft1.SPADDragScaleFactor = 1;
+Spacecraft1.SPADSRPScaleFactor = 1;
+Spacecraft1.AtmosDensityScaleFactor = 1;
+Spacecraft1.ExtendedMassPropertiesModel = 'None';
+Spacecraft1.NAIFId = -10001001;
+Spacecraft1.NAIFIdReferenceFrame = -9001001;
+Spacecraft1.OrbitColor = Green;
+Spacecraft1.TargetColor = LightGray;
+Spacecraft1.OrbitErrorCovariance = [ 1e+70 0 0 0 0 0 ; 0 1e+70 0 0 0 0 ; 0 0 1e+70 0 0 0 ; 0 0 0 1e+70 0 0 ; 0 0 0 0 1e+70 0 ; 0 0 0 0 0 1e+70 ];
+Spacecraft1.CdSigma = 1e+70;
+Spacecraft1.CrSigma = 1e+70;
+Spacecraft1.Id = 'SatId';
+Spacecraft1.Attitude = CoordinateSystemFixed;
+Spacecraft1.SPADSRPInterpolationMethod = Bilinear;
+Spacecraft1.SPADSRPScaleFactorSigma = 1e+70;
+Spacecraft1.SPADDragInterpolationMethod = Bilinear;
+Spacecraft1.SPADDragScaleFactorSigma = 1e+70;
+Spacecraft1.AtmosDensityScaleFactorSigma = 1e+70;
+Spacecraft1.ModelFile = 'aura.3ds';
+Spacecraft1.ModelOffsetX = 0;
+Spacecraft1.ModelOffsetY = 0;
+Spacecraft1.ModelOffsetZ = 0;
+Spacecraft1.ModelRotationX = 0;
+Spacecraft1.ModelRotationY = 0;
+Spacecraft1.ModelRotationZ = 0;
+Spacecraft1.ModelScale = 1;
+Spacecraft1.AttitudeDisplayStateType = 'Quaternion';
+Spacecraft1.AttitudeRateDisplayStateType = 'AngularVelocity';
+Spacecraft1.AttitudeCoordinateSystem = EarthMJ2000Eq;
+Spacecraft1.EulerAngleSequence = '321';
+
+%----------------------------------------
+%---------- Hardware Components
+%----------------------------------------
+
+Create ChemicalTank ChemicalTank1;
+ChemicalTank1.DirectionX = 0;
+ChemicalTank1.DirectionY = 0;
+ChemicalTank1.DirectionZ = 1;
+ChemicalTank1.SecondDirectionX = 0;
+ChemicalTank1.SecondDirectionY = -1;
+ChemicalTank1.SecondDirectionZ = 0;
+ChemicalTank1.HWOriginInBCSX = 0;
+ChemicalTank1.HWOriginInBCSY = 0;
+ChemicalTank1.HWOriginInBCSZ = 0;
+ChemicalTank1.AllowNegativeFuelMass = false;
+ChemicalTank1.FuelMass = 4000;
+ChemicalTank1.FuelCenterOfMassX = 0;
+ChemicalTank1.FuelCenterOfMassY = 0;
+ChemicalTank1.FuelCenterOfMassZ = 0;
+ChemicalTank1.FuelMomentOfInertiaXX = 99;
+ChemicalTank1.FuelMomentOfInertiaXY = 0;
+ChemicalTank1.FuelMomentOfInertiaXZ = 0;
+ChemicalTank1.FuelMomentOfInertiaYY = 99;
+ChemicalTank1.FuelMomentOfInertiaYZ = 0;
+ChemicalTank1.FuelMomentOfInertiaZZ = 99;
+ChemicalTank1.Pressure = 1500;
+ChemicalTank1.Temperature = 20;
+ChemicalTank1.RefTemperature = 20;
+ChemicalTank1.Volume = 5;
+ChemicalTank1.FuelDensity = 1260;
+ChemicalTank1.PressureModel = PressureRegulated;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%----------------------------------------
+%---------- ForceModels
+%----------------------------------------
+
+Create ForceModel DefaultProp_ForceModel;
+DefaultProp_ForceModel.CentralBody = Earth;
+DefaultProp_ForceModel.PrimaryBodies = {Earth};
+DefaultProp_ForceModel.Drag = None;
+DefaultProp_ForceModel.SRP = Off;
+DefaultProp_ForceModel.RelativisticCorrection = Off;
+DefaultProp_ForceModel.ErrorControl = RSSStep;
+DefaultProp_ForceModel.GravityField.Earth.Degree = 0;
+DefaultProp_ForceModel.GravityField.Earth.Order = 0;
+DefaultProp_ForceModel.GravityField.Earth.StmLimit = 100;
+DefaultProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+DefaultProp_ForceModel.GravityField.Earth.TideModel = 'None';
+
+%----------------------------------------
+%---------- Propagators
+%----------------------------------------
+
+Create Propagator DefaultProp;
+DefaultProp.FM = DefaultProp_ForceModel;
+DefaultProp.Type = RungeKutta89;
+DefaultProp.InitialStepSize = 5;
+DefaultProp.Accuracy = 9.999999999999999e-12;
+DefaultProp.MinStep = 0.001;
+DefaultProp.MaxStep = 60;
+DefaultProp.MaxStepAttempts = 50;
+DefaultProp.StopIfAccuracyIsViolated = true;
+
+%----------------------------------------
+%---------- Burns
+%----------------------------------------
+
+Create ImpulsiveBurn ImpulsiveBurn1;
+ImpulsiveBurn1.CoordinateSystem = Local;
+ImpulsiveBurn1.Origin = Earth;
+ImpulsiveBurn1.Axes = VNB;
+ImpulsiveBurn1.Element1 = 0.5;
+ImpulsiveBurn1.Element2 = 0;
+ImpulsiveBurn1.Element3 = 0;
+ImpulsiveBurn1.DecrementMass = true;
+ImpulsiveBurn1.Tank = {ChemicalTank1};
+ImpulsiveBurn1.Isp = 300;
+ImpulsiveBurn1.GravitationalAccel = 9.81;
+
+Create ImpulsiveBurn ImpulsiveBurn2;
+ImpulsiveBurn2.CoordinateSystem = Local;
+ImpulsiveBurn2.Origin = Earth;
+ImpulsiveBurn2.Axes = VNB;
+ImpulsiveBurn2.Element1 = 0;
+ImpulsiveBurn2.Element2 = 0;
+ImpulsiveBurn2.Element3 = 0;
+ImpulsiveBurn2.DecrementMass = true;
+ImpulsiveBurn2.Tank = {ChemicalTank1};
+ImpulsiveBurn2.Isp = 300;
+ImpulsiveBurn2.GravitationalAccel = 9.81;
+
+Create ImpulsiveBurn ImpulsiveBurn3;
+ImpulsiveBurn3.CoordinateSystem = Local;
+ImpulsiveBurn3.Origin = Earth;
+ImpulsiveBurn3.Axes = VNB;
+ImpulsiveBurn3.Element1 = 0;
+ImpulsiveBurn3.Element2 = 0;
+ImpulsiveBurn3.Element3 = 0;
+ImpulsiveBurn3.DecrementMass = true;
+ImpulsiveBurn3.Tank = {ChemicalTank1};
+ImpulsiveBurn3.Isp = 300;
+ImpulsiveBurn3.GravitationalAccel = 9.81;
+
+Create ImpulsiveBurn ImpulsiveBurn4;
+ImpulsiveBurn4.CoordinateSystem = Local;
+ImpulsiveBurn4.Origin = Earth;
+ImpulsiveBurn4.Axes = VNB;
+ImpulsiveBurn4.Element1 = 0;
+ImpulsiveBurn4.Element2 = 0;
+ImpulsiveBurn4.Element3 = 0;
+ImpulsiveBurn4.DecrementMass = true;
+ImpulsiveBurn4.Tank = {ChemicalTank1};
+ImpulsiveBurn4.Isp = 300;
+ImpulsiveBurn4.GravitationalAccel = 9.81;
+
+%----------------------------------------
+%---------- Solvers
+%----------------------------------------
+
+Create DifferentialCorrector DefaultDC;
+DefaultDC.ShowProgress = true;
+DefaultDC.ReportStyle = Normal;
+DefaultDC.ReportFile = 'DifferentialCorrectorDefaultDC.data';
+DefaultDC.MaximumIterations = 25;
+DefaultDC.DerivativeMethod = ForwardDifference;
+DefaultDC.Algorithm = NewtonRaphson;
+
+%----------------------------------------
+%---------- Subscribers
+%----------------------------------------
+
+Create OrbitView DefaultOrbitView;
+DefaultOrbitView.SolverIterations = Current;
+DefaultOrbitView.UpperLeft = [ 0 0 ];
+DefaultOrbitView.Size = [ 0.5129411764705882 1.080645161290323 ];
+DefaultOrbitView.RelativeZOrder = 372;
+DefaultOrbitView.Maximized = true;
+DefaultOrbitView.Add = {RISE, Spacecraft1, Earth};
+DefaultOrbitView.CoordinateSystem = EarthMJ2000Eq;
+DefaultOrbitView.DrawObject = [ true true true ];
+DefaultOrbitView.DataCollectFrequency = 1;
+DefaultOrbitView.UpdatePlotFrequency = 50;
+DefaultOrbitView.NumPointsToRedraw = 0;
+DefaultOrbitView.ShowPlot = true;
+DefaultOrbitView.MaxPlotPoints = 20000;
+DefaultOrbitView.ShowLabels = true;
+DefaultOrbitView.ViewPointReference = Earth;
+DefaultOrbitView.ViewPointVector = [ 0 0 100000 ];
+DefaultOrbitView.ViewDirection = Earth;
+DefaultOrbitView.ViewScaleFactor = 1;
+DefaultOrbitView.ViewUpCoordinateSystem = EarthMJ2000Eq;
+DefaultOrbitView.ViewUpAxis = Z;
+DefaultOrbitView.EclipticPlane = Off;
+DefaultOrbitView.XYPlane = On;
+DefaultOrbitView.WireFrame = Off;
+DefaultOrbitView.Axes = Off;
+DefaultOrbitView.Grid = Off;
+DefaultOrbitView.SunLine = Off;
+DefaultOrbitView.UseInitialView = On;
+DefaultOrbitView.StarCount = 7000;
+DefaultOrbitView.EnableStars = On;
+DefaultOrbitView.EnableConstellations = Off;
+
+Create GroundTrackPlot DefaultGroundTrackPlot;
+DefaultGroundTrackPlot.SolverIterations = Current;
+DefaultGroundTrackPlot.UpperLeft = [ 0.5064705882352941 0.4704301075268817 ];
+DefaultGroundTrackPlot.Size = [ 0.4982352941176471 0.510752688172043 ];
+DefaultGroundTrackPlot.RelativeZOrder = 358;
+DefaultGroundTrackPlot.Maximized = false;
+DefaultGroundTrackPlot.Add = {RISE, Spacecraft1};
+DefaultGroundTrackPlot.DataCollectFrequency = 1;
+DefaultGroundTrackPlot.UpdatePlotFrequency = 50;
+DefaultGroundTrackPlot.NumPointsToRedraw = 0;
+DefaultGroundTrackPlot.ShowPlot = true;
+DefaultGroundTrackPlot.MaxPlotPoints = 20000;
+DefaultGroundTrackPlot.CentralBody = Earth;
+DefaultGroundTrackPlot.TextureMap = 'ModifiedBlueMarble.jpg';
+
+Create XYPlot XYPlot1;
+XYPlot1.SolverIterations = Current;
+XYPlot1.UpperLeft = [ 0.3252941176470588 0.1370967741935484 ];
+XYPlot1.Size = [ 0.5023529411764706 0.5228494623655914 ];
+XYPlot1.RelativeZOrder = 351;
+XYPlot1.Maximized = false;
+XYPlot1.XVariable = RISE.ElapsedSecs;
+XYPlot1.YVariables = {RISE.ChemicalTank1.FuelMass};
+XYPlot1.ShowGrid = true;
+XYPlot1.ShowPlot = true;
+
+Create ReportFile DefaultReportFile;
+DefaultReportFile.SolverIterations = Current;
+DefaultReportFile.UpperLeft = [ 0.08470588235294117 0.2446236559139785 ];
+DefaultReportFile.Size = [ 0.4529411764705882 0.4690860215053764 ];
+DefaultReportFile.RelativeZOrder = 251;
+DefaultReportFile.Maximized = false;
+DefaultReportFile.Filename = 'DefaultReportFile.txt';
+DefaultReportFile.Precision = 16;
+DefaultReportFile.WriteHeaders = true;
+DefaultReportFile.LeftJustify = On;
+DefaultReportFile.ZeroFill = Off;
+DefaultReportFile.FixedWidth = true;
+DefaultReportFile.Delimiter = ' ';
+DefaultReportFile.ColumnWidth = 23;
+DefaultReportFile.WriteReport = true;
+DefaultReportFile.AppendToExistingFile = false;
+
+Create XYPlot XYPlot2;
+XYPlot2.SolverIterations = Current;
+XYPlot2.UpperLeft = [ 0.5117647058823529 0.4801980198019802 ];
+XYPlot2.Size = [ 0.5 0.5111386138613861 ];
+XYPlot2.RelativeZOrder = 73;
+XYPlot2.Maximized = false;
+XYPlot2.XVariable = RISE.ElapsedSecs;
+XYPlot2.YVariables = {RISE.EarthMJ2000Eq.VMAG, Spacecraft1.EarthMJ2000Eq.VMAG};
+XYPlot2.ShowGrid = true;
+XYPlot2.ShowPlot = true;
+
+%----------------------------------------
+%---------- Arrays, Variables, Strings
+%----------------------------------------
+Create Variable DeltaTA DeltaV1 DeltaV2 T_ph a_ph pi ecc_ph DeltaV1_ph DeltaV_tot Range;
+Create Variable V_rel Fuel Fuel_fin Fuel_in;
+DeltaTA = 0;
+DeltaV1 = 0;
+DeltaV2 = 0;
+T_ph = 0;
+a_ph = 0;
+pi = 3.141592653589793;
+ecc_ph = 0;
+DeltaV1_ph = 0;
+DeltaV_tot = 0;
+Range = 0;
+V_rel = 0;
+Fuel = 0;
+Fuel_fin = 0;
+Fuel_in = 0;
+
+
+
+
+
+
+
+
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+Fuel_in = RISE.ChemicalTank1.FuelMass;
+
+
+Target DefaultDC {SolveMode = Solve, ExitMode = DiscardAndContinue, ShowProgressWindow = true};
+   Vary DefaultDC(ImpulsiveBurn1.Element1 = 2.4, {Perturbation = 0.001, Lower = 0.0, Upper = 4.0, MaxStep = 0.2, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+   Maneuver ImpulsiveBurn1(RISE);
+   Propagate DefaultProp(RISE, Spacecraft1) {RISE.Earth.Apoapsis};
+   
+   
+   DeltaTA = Spacecraft1.Earth.TA - RISE.Earth.TA;
+   
+   Achieve DefaultDC(RISE.Earth.RMAG = 42164.14, {Tolerance = 0.01});
+   DeltaV1 = ImpulsiveBurn1.Element1;
+EndTarget;  % For targeter DefaultDC
+Report DefaultReportFile DeltaV1 DeltaTA;
+
+
+Target DefaultDC {SolveMode = Solve, ExitMode = DiscardAndContinue, ShowProgressWindow = true};
+   Vary DefaultDC(ImpulsiveBurn2.Element1 = 1.3, {Perturbation = 0.0001, Lower = 0.0, Upper = 4.0, MaxStep = 0.2, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+   Maneuver ImpulsiveBurn2(RISE);
+   Achieve DefaultDC(RISE.Earth.ECC = 0, {Tolerance = 0.001});
+   DeltaV2 = ImpulsiveBurn2.Element1;
+EndTarget;  % For targeter DefaultDC
+Report DefaultReportFile DeltaV2 RISE.Earth.OrbitPeriod;
+
+
+
+T_ph = 86164 - (DeltaTA / 360) * 86164;
+
+
+a_ph = (398600 * (T_ph / (2 * pi))^2)^(1/3);
+
+
+ecc_ph = (Spacecraft1.Earth.SMA / a_ph) - 1;
+Target DefaultDC {SolveMode = Solve, ExitMode = DiscardAndContinue, ShowProgressWindow = true};
+   Vary DefaultDC(DeltaV1_ph = 0.5, {Perturbation = 0.0001, Lower = -3, Upper = 3.14159, MaxStep = 0.2, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+   ImpulsiveBurn3.Element1 = -1*DeltaV1_ph;
+   Maneuver ImpulsiveBurn3(RISE);
+   Propagate DefaultProp(RISE, Spacecraft1) {RISE.Earth.Apoapsis};
+   Range = sqrt((Spacecraft1.EarthMJ2000Eq.X - RISE.EarthMJ2000Eq.X)^2 + (Spacecraft1.EarthMJ2000Eq.Y - RISE.EarthMJ2000Eq.Y)^2 + (Spacecraft1.EarthMJ2000Eq.Z - RISE.EarthMJ2000Eq.Z)^2);
+   Achieve DefaultDC(Range = 0.01, {Tolerance = 0.005});
+EndTarget;  % For targeter DefaultDC
+Report DefaultReportFile DeltaV1_ph Range;
+ImpulsiveBurn4.Element1 = DeltaV1_ph;
+Target DefaultDC {SolveMode = Solve, ExitMode = DiscardAndContinue, ShowProgressWindow = true};
+   Vary DefaultDC(ImpulsiveBurn4.Element1 = 0.5, {Perturbation = 0.0001, Lower = 0.0, Upper = 3.14159, MaxStep = 0.2, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+   Maneuver ImpulsiveBurn4(RISE);
+   Achieve DefaultDC(RISE.Earth.SMA = Spacecraft1.Earth.SMA, {Tolerance = 0.001});
+EndTarget;  % For targeter DefaultDC
+Report DefaultReportFile ImpulsiveBurn4.Element1;
+DeltaV_tot = DeltaV1 + DeltaV2 + 2*DeltaV1_ph;
+Fuel_fin = RISE.ChemicalTank1.FuelMass;
+V_rel = RISE.EarthMJ2000Eq.VMAG - Spacecraft1.EarthMJ2000Eq.VMAG;
+Fuel = Fuel_in - Fuel_fin;
+Propagate DefaultProp(RISE, Spacecraft1) {RISE.ElapsedSecs = 120000.0};
+Range = sqrt((Spacecraft1.EarthMJ2000Eq.X - RISE.EarthMJ2000Eq.X)^2 + (Spacecraft1.EarthMJ2000Eq.Y - RISE.EarthMJ2000Eq.Y)^2 + (Spacecraft1.EarthMJ2000Eq.Z - RISE.EarthMJ2000Eq.Z)^2);
+Report DefaultReportFile DeltaV_tot Range V_rel Fuel;
